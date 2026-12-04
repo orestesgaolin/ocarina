@@ -244,7 +244,9 @@ public typealias PositionDelegate = (_ id: Int) -> Int64
 
 public typealias Listener = (_ url: String, _ isPlaying: Bool) -> Void
 
-public class SwiftOcarinaPlugin: NSObject, FlutterPlugin {
+public typealias SwiftOcarinaPlugin = OcarinaPlugin
+
+public class OcarinaPlugin: NSObject, FlutterPlugin {
     static var players = [Int: Player]()
     static var listeners = [String: Listener]()
     static var id: Int = 0;
@@ -253,7 +255,7 @@ public class SwiftOcarinaPlugin: NSObject, FlutterPlugin {
     
     public static func register(with registrar: FlutterPluginRegistrar) {
         let channel = FlutterMethodChannel(name: "ocarina", binaryMessenger: registrar.messenger())
-        let instance = SwiftOcarinaPlugin()
+        let instance = OcarinaPlugin()
         registrar.addMethodCallDelegate(instance, channel: channel)
         instance.registrar = registrar
     }

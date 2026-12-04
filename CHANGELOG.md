@@ -1,3 +1,8 @@
+## 0.2.0
+
+ * Add Swift Package Manager (SPM) support for iOS (keeping CocoaPods backward compatibility)
+ * Migrate example iOS app to Swift Package Manager
+
 ## 0.1.3
 
  * chore(android): migrate to AGP8, increment target SDK (Thanks @orestesgaolin)
